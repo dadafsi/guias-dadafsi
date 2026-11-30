@@ -6,34 +6,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tus 3 guías están listas | DADAFSI</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0c0b0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
 <script src="/assets/config.js"></script>
 </head>
-<body>
+<body class="casa">
 <div class="marco">
-  <header class="barra">
-    <a href="https://instagram.com/dadafsi" rel="noopener">@dadafsi</a>
-    <span>Acceso inmediato</span>
-  </header>
-
   <main>
-    <section class="visto" aria-label="Confirmación">
-      <div class="visto__msg" id="saludo">Listo.</div>
-      <div class="visto__estado"><span class="visto__check" aria-hidden="true">✓✓</span> Guías desbloqueadas</div>
-    </section>
+    <div class="logo">CASA<b>DADAFSI</b></div>
+    <span id="saludo" hidden></span>
+    <h1 class="gracias__t" id="titular">Listo.<br>Tus 3 guías ya son tuyas.</h1>
+    <p class="intro">Sigue los tres pasos. El último es el que de verdad mueve tu caso.</p>
 
-    <h1 id="titular">Listo. Tus 3 guías ya están aquí.</h1>
-    <p class="intro">Sigue los tres pasos de abajo. El último es el que de verdad mueve tu caso.</p>
-
-    <h2>Paso 1 — Descarga tus guías</h2>
+    <div class="paso">
+    <div class="paso__n">PASO 1</div>
+    <h2>Descarga tus guías</h2>
     <div class="botones" id="descargas"></div>
     <p class="aviso" id="avisoDescargas" role="status" aria-live="polite"></p>
+    </div>
 
-    <h2>Paso 2 — ¿Qué te parecieron?</h2>
+    <div class="paso">
+    <div class="paso__n">PASO 2</div>
+    <h2>¿Qué te parecieron?</h2>
     <section class="califica" id="califica" aria-label="Califica las guías">
       <div id="calForm">
         <div class="califica__estrellas" id="estrellas" role="radiogroup" aria-label="Calificación de 1 a 5">
@@ -70,13 +67,16 @@
         <p class="califica__q">Gracias. Lo leo yo personalmente.</p>
       </div>
     </section>
+    </div>
 
-    <h2>Paso 3 — Tu caso en concreto</h2>
-    <p class="intro">¿Sientes que leer las guías no es suficiente porque necesitas contarle tu caso a alguien que sepa exactamente qué mirar?</p>
-    <p class="intro intro--suave">Agenda una llamada de ayuda gratuita conmigo. Me cuentas qué pasó con esa chica o qué se te está dificultando con las mujeres, revisamos tu situación y te digo exactamente qué hacer a continuación.</p>
-
+    <div class="paso paso--oro">
+    <div class="paso__n">PASO 3</div>
+    <h2>¿Quieres que David vea tu caso?</h2>
+    <p>¿Ya leíste y todavía no sabes qué hacer con ella? Cuéntale a Alfred qué te está pasando.</p>
+    <p>Si tu caso encaja, te aparta una Sesión privada con David: 45 minutos por videollamada, de regalo.</p>
     <div class="botones">
-      <a class="boton" id="llamada" href="#" rel="noopener">QUIERO MI LLAMADA DE AYUDA GRATIS</a>
+      <a class="boton" id="llamada" href="#" rel="noopener">CUÉNTAME TU CASO</a>
+    </div>
     </div>
   </main>
 
@@ -90,7 +90,7 @@
   var n = window.nombreGuardado();
   if (n) {
     document.getElementById('saludo').textContent = 'Listo, ' + n + '.';
-    document.getElementById('titular').textContent = 'Listo, ' + n + '. Tus 3 guías ya están aquí.';
+    document.getElementById('titular').innerHTML = 'Listo, ' + n.replace(/[<>&"]/g, '') + '.<br>Tus 3 guías ya son tuyas.';
   }
 
   var caja = document.getElementById('descargas');

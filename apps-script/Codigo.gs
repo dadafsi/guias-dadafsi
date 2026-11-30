@@ -71,6 +71,14 @@ function doPost(e) {
     fila[COL['Monto USD'] - 1] = '';
     hoja.appendRow(fila.map(celdaSegura_));
     filaNum = hoja.getLastRow();
+    // Preguntas de calificación (formulario estilo Club 1%): van en columnas por nombre,
+    // al final de la hoja, sin pisar las columnas que David llena a mano.
+    escribirPorEncabezado_(hoja, filaNum, {
+      'A qué se dedica': limpiar_(d.ocupacion, 40),
+      'Cuál (otro)': limpiar_(d.ocupacionOtro, 80),
+      'Ingreso mensual': limpiar_(d.ingreso, 40),
+      'Qué le pasa con ella': limpiar_(d.dolor, 80)
+    });
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -132,6 +140,22 @@ function guardarTestimonio_(d) {
 }
 
 /* ---------- Internas ---------- */
+/* Escribe cada valor en la columna cuyo encabezado (fila 1) tenga ese nombre.
+   Si el encabezado no existe, lo crea al final. */
+function escribirPorEncabezado_(hoja, fila, valores) {
+  const ultima = Math.max(hoja.getLastColumn(), 1);
+  const enc = hoja.getRange(1, 1, 1, ultima).getValues()[0].map(String);
+  Object.keys(valores).forEach(function (nombre) {
+    let c = enc.indexOf(nombre) + 1;
+    if (!c) {
+      c = enc.length + 1;
+      hoja.getRange(1, c).setValue(nombre).setBackground('#1C1612').setFontColor('#D4B98C').setFontWeight('bold');
+      enc.push(nombre);
+    }
+    if (valores[nombre]) hoja.getRange(fila, c).setValue(celdaSegura_(valores[nombre]));
+  });
+}
+
 function obtenerHoja_() {
   const libro = SpreadsheetApp.openById(SHEET_ID);
   let hoja = libro.getSheetByName(PESTANA);

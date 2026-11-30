@@ -266,3 +266,62 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height
 .califica__opc:has(input:checked) { border-color: var(--oro); background: #FBF6EE; }
 .califica__datos { display: grid; gap: 0.5rem; }
 .califica__enviar { margin-top: 1.1rem; border-radius: 999px; }
+
+/* =========================================================
+   TEMA CASA DADAFSI (negro y dorado) — se activa con <body class="casa">
+   ========================================================= */
+html:has(body.casa) { background: #0c0b0a; }
+body.casa {
+  --papel: #0c0b0a; --papel2: #14110d; --tinta: #f3ede2; --tinta2: #cfc6b8;
+  --linea: rgba(226, 201, 147, 0.22); --acc: #e2c993; --acc-d: #c9a35e; --oro: #e2c993; --error: #ff8a7a;
+  background: #0c0b0a; color: #f3ede2;
+}
+.casa .marco { border: 0; margin: 0; padding: 1.75rem 1.25rem 3rem; }
+.casa main { max-width: 30rem; }
+.casa .logo { text-align: center; font-family: var(--serif); font-size: 2.1rem; letter-spacing: 0.04em; line-height: 1; margin-top: 0.5rem; }
+.casa .logo b { font-weight: 400; background: linear-gradient(180deg, #f1d79a, #b8955e); color: #14110d; border-radius: 12px; padding: 0.1rem 0.55rem; margin-left: 0.35rem; }
+.casa .sublogo { display: flex; align-items: center; justify-content: center; gap: 0.7rem; color: #e2c993; font-size: 0.75rem; letter-spacing: 0.3em; margin: 0.9rem 0 1rem; }
+.casa .sublogo::before, .casa .sublogo::after { content: ""; width: 2.5rem; height: 1px; background: #b8955e; }
+.casa .titulo { text-align: center; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.35; margin: 0 auto 1.6rem; max-width: 22rem; }
+.casa .campo label, .casa .grupo__t { display: block; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: #e2c993; margin: 1.3rem 0 0.55rem; }
+.casa .campo label i, .casa .grupo__t i { font-style: normal; }
+.casa input, .casa select { background-color: #17140f; color: #fff; border: 1px solid #3a332b; border-radius: 14px; padding: 0.95rem 1rem; font-size: 1.05rem; }
+.casa input::placeholder { color: #7d7468; }
+.casa .tel__codigo { background: #17140f; color: #fff; border-radius: 14px; }
+.casa .ayuda { color: #a99c88; }
+.casa .opciones { display: grid; gap: 0.6rem; }
+.casa .op { display: flex; align-items: center; gap: 0.85rem; border: 1px solid #3a332b; background: #17140f; border-radius: 14px; padding: 0.85rem 1rem; font-size: 1.05rem; line-height: 1.3; cursor: pointer; }
+.casa .op input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.casa .op::before { content: ""; width: 1.2rem; height: 1.2rem; border-radius: 50%; border: 2px solid #6f665a; flex: none; }
+.casa .op:has(input:checked) { border-color: #e2c993; }
+.casa .op:has(input:checked)::before { border-color: #e2c993; background: radial-gradient(#e2c993 45%, transparent 50%); }
+.casa .op:has(input:focus-visible) { outline: 2px solid #e2c993; outline-offset: 2px; }
+.casa .otro { margin-top: 0.6rem; }
+.casa .acepto { color: #cfc6b8; }
+.casa .acepto input { border-color: #e2c993; border-radius: 6px; padding: 0; background: transparent; }
+.casa .acepto input:checked { background: #e2c993; box-shadow: inset 0 0 0 3px #0c0b0a; }
+.casa .acepto a { color: #e2c993; }
+.casa .boton { background: linear-gradient(180deg, #f1d79a, #c9a35e); color: #14110d; border-radius: 16px; font-weight: 800; letter-spacing: 0.05em; padding: 1.15rem 1.25rem; }
+.casa .boton:hover { background: linear-gradient(180deg, #f5e0ae, #d4b072); }
+.casa .boton--linea { background: transparent; color: #e2c993; border: 1px solid #3a332b; border-radius: 14px; font-weight: 700; }
+.casa .cierre { color: #a99c88; }
+.casa footer { color: #a99c88; text-align: center; }
+.casa footer a { color: #e2c993; }
+/* Página de gracias */
+.casa h1.gracias__t { text-align: center; font-family: var(--serif); font-weight: 400; font-size: 1.85rem; line-height: 1.25; margin: 1.5rem 0 0.5rem; }
+.casa .intro { text-align: center; color: #d8cdbb; }
+.casa .paso { border: 1px solid #3a332b; background: #14110d; border-radius: 18px; padding: 1.25rem; margin-top: 1rem; }
+.casa .paso--oro { border-color: #e2c993; box-shadow: 0 0 0 1px rgba(226, 201, 147, 0.35); }
+.casa .paso__n { font-size: 0.75rem; letter-spacing: 0.24em; color: #e2c993; }
+.casa .paso h2 { margin: 0.35rem 0 0.9rem; font-size: 1.45rem; }
+.casa .paso p { color: #d8cdbb; margin: 0 0 0.9rem; }
+.casa .paso .botones { margin: 0.5rem 0 0; grid-template-columns: 1fr; }
+.casa .califica { background: transparent; border: 0; padding: 0; margin: 0; }
+.casa .califica__estrella { color: #4a4238; background: transparent; }
+.casa .califica__estrella.on { color: #e2c993; }
+.casa .califica__texto, .casa .califica__opc, .casa .califica__datos input { background: #17140f; color: #fff; border: 1px solid #3a332b; }
+.casa .califica__opc:has(input:checked) { background: #1d1913; border-color: #e2c993; }
+.casa .califica__opc input { accent-color: #e2c993; }
+.casa .campo label.op { display: flex; text-transform: none; letter-spacing: normal; font-size: 1.05rem; color: #fff; margin: 0; position: relative; }
+.casa .campo .op input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; }
+.acepto .error { grid-column: 1 / -1; }

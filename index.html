@@ -9,110 +9,95 @@
 <meta property="og:title" content="Las palabras exactas para hablarle a la chica que te gusta">
 <meta property="og:description" content="Descárgate gratis las 3 guías y no pierdas a la chica que te gusta.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#0c0b0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
 <script src="/assets/config.js"></script>
 </head>
-<body>
+<body class="casa">
 <div class="marco">
-  <header class="barra">
-    <a href="https://instagram.com/dadafsi" rel="noopener">@dadafsi</a>
-    <span>Acceso inmediato</span>
-  </header>
-
   <main>
-    <h1 class="titular">Las palabras exactas para hablarle a la chica que te gusta <span class="g">sin quedarte en blanco ni rogarle</span></h1>
-    <p class="intro">Descárgate gratis las 3 guías y no pierdas a la chica que te gusta.</p>
-    <p class="prueba"><span class="estrellas">★★★★★</span> Más de <b>150.000 hombres</b> siguen el método de dadafsi.</p>
+    <div class="logo">CASA<b>DADAFSI</b></div>
+    <div class="sublogo">TUS 3 GUÍAS</div>
+    <h1 class="titulo">Las palabras exactas para hablarle a la chica que te gusta sin quedarte en blanco</h1>
 
-    <div class="oferta">
-      <div class="covers" aria-hidden="true">
-        <div class="cover cover--left">
-          <span class="cover__br">@dadafsi</span>
-          <span class="cover__t">Cómo hablar con una mujer</span>
-          <span class="cover__s">De la lógica a la emoción</span>
-          <span class="cover__rule"></span>
+    <form id="form" novalidate>
+      <div class="campo">
+        <label for="nombre">Nombre <i>*</i></label>
+        <input id="nombre" name="nombre" type="text" autocomplete="given-name" required maxlength="80" placeholder="Tu nombre">
+      </div>
+      <div class="campo">
+        <label for="pais">País donde vives <i>*</i></label>
+        <select id="pais" name="pais" required></select>
+      </div>
+      <div class="campo">
+        <label for="whatsapp">WhatsApp <i>*</i></label>
+        <div class="tel">
+          <input id="codigo" name="codigo" type="text" inputmode="tel" aria-label="Código de país" class="tel__codigo" maxlength="5">
+          <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" required maxlength="20" placeholder="Tu número">
         </div>
-        <div class="cover cover--right">
-          <span class="cover__br">@dadafsi</span>
-          <span class="cover__t">Cómo leer la conversación</span>
-          <span class="cover__s">con una mujer</span>
-          <span class="cover__rule"></span>
-        </div>
-        <div class="cover cover--main">
-          <span class="cover__br">@dadafsi</span>
-          <span class="cover__kick">Manual del</span>
-          <span class="cover__big">PIMP</span>
-          <span class="cover__s">Cómo ser un hombre seguro</span>
-        </div>
-        <span class="sello">Gratis</span>
+      </div>
+      <div class="campo">
+        <label for="correo">Correo <i>*</i></label>
+        <input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="ejemplo@correo.com">
       </div>
 
-      <div class="promesa">
-        <p class="promesa__intro">Déjame tu correo y descubre:</p>
-        <ul class="bullets">
-          <li>Cómo iniciar la conversación con la chica que te gusta</li>
-          <li>Qué responder para que ella no pierda el interés</li>
-          <li>Qué decir cuando se hace la difícil</li>
-          <li>Cómo tener conversaciones con mujeres y mantenerlas interesadas</li>
-        </ul>
+      <div class="campo" id="campoOcupacion">
+        <span class="grupo__t" id="tOcup">¿A qué te dedicas? <i>*</i></span>
+        <div class="opciones" role="radiogroup" aria-labelledby="tOcup">
+          <label class="op"><input type="radio" name="ocupacion" value="Estudiante">Estudiante</label>
+          <label class="op"><input type="radio" name="ocupacion" value="Empleado">Empleado</label>
+          <label class="op"><input type="radio" name="ocupacion" value="Emprendedor o independiente">Emprendedor o independiente</label>
+          <label class="op"><input type="radio" name="ocupacion" value="Tengo mi propio negocio">Tengo mi propio negocio</label>
+          <label class="op"><input type="radio" name="ocupacion" value="Otro">Otro</label>
+        </div>
+        <div class="otro" id="cajaOtro" hidden>
+          <label for="ocupacionOtro">¿Cuál? <i>*</i></label>
+          <input id="ocupacionOtro" type="text" maxlength="80" placeholder="Escribe a qué te dedicas">
+        </div>
       </div>
-    </div>
 
-    <section class="reserva" id="reserva" aria-labelledby="titulo-reserva">
-      <h2 id="titulo-reserva">Dime a dónde te las mando ahora mismo</h2>
+      <div class="campo" id="campoIngreso">
+        <span class="grupo__t" id="tIng">¿Cuánto ganas al mes? <i>*</i></span>
+        <div class="opciones" role="radiogroup" aria-labelledby="tIng">
+          <label class="op"><input type="radio" name="ingreso" value="Menos de 500 USD">Menos de 500 USD</label>
+          <label class="op"><input type="radio" name="ingreso" value="Entre 500 y 1.000 USD">Entre 500 y 1.000 USD</label>
+          <label class="op"><input type="radio" name="ingreso" value="Entre 1.000 y 3.000 USD">Entre 1.000 y 3.000 USD</label>
+          <label class="op"><input type="radio" name="ingreso" value="Entre 3.000 y 5.000 USD">Entre 3.000 y 5.000 USD</label>
+          <label class="op"><input type="radio" name="ingreso" value="Más de 5.000 USD">Más de 5.000 USD</label>
+        </div>
+      </div>
 
-      <form id="form" novalidate>
-        <div class="campo">
-          <label for="nombre">Nombre</label>
-          <input id="nombre" name="nombre" type="text" autocomplete="given-name" required maxlength="80">
+      <div class="campo" id="campoDolor">
+        <span class="grupo__t" id="tDolor">¿Qué te pasa hoy con ella? <i>*</i></span>
+        <div class="opciones" role="radiogroup" aria-labelledby="tDolor">
+          <label class="op"><input type="radio" name="dolor" value="Me quedo en blanco y no sé qué decirle">Me quedo en blanco y no sé qué decirle</label>
+          <label class="op"><input type="radio" name="dolor" value="Me deja en visto o se enfría">Me deja en visto o se enfría</label>
+          <label class="op"><input type="radio" name="dolor" value="No sé cómo iniciar la conversación">No sé cómo iniciar la conversación</label>
+          <label class="op"><input type="radio" name="dolor" value="Me pongo nervioso cara a cara">Me pongo nervioso cara a cara</label>
         </div>
-        <div class="campo">
-          <label for="correo">Correo</label>
-          <input id="correo" name="correo" type="email" autocomplete="email" inputmode="email" required maxlength="120">
-          <div class="ayuda">Ahí te mando el acceso a las guías.</div>
-        </div>
-        <div class="campo">
-          <label for="pais">País donde vives</label>
-          <select id="pais" name="pais" required></select>
-        </div>
-        <div class="campo">
-          <label for="whatsapp">WhatsApp</label>
-          <div class="tel">
-            <input id="codigo" name="codigo" type="text" inputmode="tel" aria-label="Código de país" class="tel__codigo" maxlength="5">
-            <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" required maxlength="20">
-          </div>
-          <div class="ayuda">Con el código de tu país. Por si el correo no llega.</div>
-        </div>
+      </div>
 
-        <div class="trampa" aria-hidden="true">
-          <label for="empresa">Empresa</label>
-          <input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off">
-        </div>
+      <div class="trampa" aria-hidden="true">
+        <label for="empresa">Empresa</label>
+        <input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off">
+      </div>
 
-        <label class="acepto">
-          <input id="acepto" type="checkbox" required>
-          <span>Acepto que DADAFSI guarde mis datos para enviarme estas guías y información de sus programas por correo y WhatsApp. Puedo pedir que los borren cuando quiera. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a>.</span>
-        </label>
+      <label class="acepto">
+        <input id="acepto" type="checkbox" required>
+        <span>Acepto que DADAFSI guarde mis datos para enviarme estas guías y mensajes por correo y WhatsApp. Puedo pedir que los borren cuando quiera. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a></span>
+      </label>
 
-        <div class="cta-wrap">
-          <svg class="flecha" viewBox="0 0 80 56" fill="none" aria-hidden="true">
-            <path d="M12 7 C 46 5, 68 16, 60 41" stroke="#8E1526" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-            <path d="M60 44 L 49 33 L 66 30 Z" fill="#8E1526"/>
-          </svg>
-          <button class="boton" id="enviar" type="submit">QUIERO LAS 3 GUÍAS GRATIS AHORA MISMO</button>
-        </div>
-        <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
-        <p class="cierre">Acceso inmediato · 100% gratis · Sin compromiso</p>
-      </form>
-    </section>
+      <button class="boton" id="enviar" type="submit">DESCARGAR MIS 3 GUÍAS</button>
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+      <p class="cierre">Gratis · Acceso inmediato</p>
+    </form>
   </main>
 
   <footer>
-    DADAFSI. Si tienes dudas, escríbeme por Instagram a <a href="https://instagram.com/dadafsi" rel="noopener">@dadafsi</a>. · <a href="/privacidad" rel="noopener">Política de privacidad</a>
+    DADAFSI · <a href="https://instagram.com/dadafsi" rel="noopener">@dadafsi</a> · <a href="/privacidad" rel="noopener">Política de privacidad</a>
   </footer>
 </div>
 
@@ -180,6 +165,36 @@
 
   var form = document.getElementById('form');
 
+  /* "Otro" en ¿A qué te dedicas? abre la cajita ¿Cuál? (obligatoria) */
+  var cajaOtro = document.getElementById('cajaOtro');
+  var inOtro = document.getElementById('ocupacionOtro');
+  [].slice.call(form.querySelectorAll('input[name=ocupacion]')).forEach(function (r) {
+    r.addEventListener('change', function () {
+      cajaOtro.hidden = valor('ocupacion') !== 'Otro';
+      if (!cajaOtro.hidden) inOtro.focus();
+    });
+  });
+  /* Apenas corrige un campo, se le borra el aviso rojo */
+  function limpiarError(ev) {
+    var c = ev.target.closest('.campo') || ev.target.closest('.acepto');
+    if (!c) return;
+    var e = c.querySelector(':scope > .error'); if (e) e.remove();
+    ev.target.removeAttribute('aria-invalid');
+  }
+  form.addEventListener('input', limpiarError);
+  form.addEventListener('change', limpiarError);
+  function valor(n) { var x = form.querySelector('input[name=' + n + ']:checked'); return x ? x.value : ''; }
+  function errorGrupo(id, texto) {
+    var campo = document.getElementById(id);
+    var previo = campo.querySelector(':scope > .error');
+    if (previo) previo.remove();
+    if (!texto) return false;
+    var e = document.createElement('div');
+    e.className = 'error'; e.textContent = texto;
+    campo.appendChild(e);
+    return true;
+  }
+
   /* Validación y envío */
   var aviso = document.getElementById('aviso');
   var boton = document.getElementById('enviar');
@@ -219,11 +234,14 @@
       marcarError(correo, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo.value.trim()) ? '' : 'Revisa el correo: parece incompleto.'),
       marcarError(sel, sel.value ? '' : 'Elige el país donde vives.'),
       marcarError(wa, wa.value.replace(/\D/g, '').length >= 7 && cod.value.replace(/\D/g, '') ? '' : 'Escribe tu número de WhatsApp con el código de país.'),
-      marcarError(acepto, acepto.checked ? '' : 'Marca la casilla para poder reservar.')
+      errorGrupo('campoOcupacion', !valor('ocupacion') ? 'Elige a qué te dedicas.' : (valor('ocupacion') === 'Otro' && inOtro.value.trim().length < 2 ? 'Escribe a qué te dedicas.' : '')),
+      errorGrupo('campoIngreso', valor('ingreso') ? '' : 'Elige cuánto ganas al mes.'),
+      errorGrupo('campoDolor', valor('dolor') ? '' : 'Elige qué te pasa hoy con ella.'),
+      marcarError(acepto, acepto.checked ? '' : 'Marca la casilla para recibir tus guías.')
     ];
     if (errores.some(Boolean)) {
-      var primero = form.querySelector('[aria-invalid="true"]');
-      if (primero) primero.focus();
+      var primero = form.querySelector('[aria-invalid="true"], .campo > .error');
+      if (primero) { primero.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (primero.focus) primero.focus(); }
       return;
     }
     if (document.getElementById('empresa').value) return; // bot
@@ -245,6 +263,10 @@
       imanplomo: C.TITULO,
       campana: window.origenLead(),
       zonaHoraria: f.tz,
+      ocupacion: valor('ocupacion'),
+      ocupacionOtro: valor('ocupacion') === 'Otro' ? inOtro.value.trim() : '',
+      ingreso: valor('ingreso'),
+      dolor: valor('dolor'),
       acepto: true
     };
 
@@ -269,7 +291,7 @@
       })
       .catch(function () {
         boton.disabled = false;
-        boton.textContent = 'QUIERO LAS 3 GUÍAS GRATIS AHORA MISMO';
+        boton.textContent = 'DESCARGAR MIS 3 GUÍAS';
         aviso.className = 'aviso aviso--error';
         aviso.textContent = 'No se pudo guardar tus datos. Revisa tu conexión y vuelve a tocar el botón.';
       });
