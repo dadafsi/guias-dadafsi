@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bienvenido a la Casa DADAFSI</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="/assets/config.js"></script>
+<style>
+  :root{--negro:#0c0b0a;--negro2:#16130f;--linea:rgba(212,175,106,.28);--oro:#D4AF6A;--oro2:#F0D9A8;
+    --serif:'Bodoni Moda','Didot','Georgia',serif;--sans:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--negro);color:#fff;font-family:var(--sans);font-size:18px;line-height:1.55}
+  main{max-width:36rem;margin:0 auto;padding:30px 22px 60px}
+  .marca{font-size:.75rem;letter-spacing:.32em;color:var(--oro);text-transform:uppercase;margin-bottom:34px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,8vw,2.9rem);line-height:1.1;margin:0 0 18px}
+  h1 i,h2 i{color:var(--oro)}
+  h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;margin:0 0 12px}
+  p{margin:0 0 14px;color:#EFE9DF}
+  .caja{background:var(--negro2);border:1px solid var(--linea);border-radius:22px;padding:24px 20px;margin:28px 0}
+  .caja--oro{border-color:var(--oro)}
+  .n{font-size:.75rem;letter-spacing:.24em;color:var(--oro);text-transform:uppercase;margin-bottom:8px}
+  .boton{display:block;text-align:center;text-decoration:none;background:var(--oro);color:#16110a;font-weight:600;letter-spacing:.05em;padding:17px 18px;border-radius:999px;margin:12px 0 0}
+  .boton--borde{background:transparent;color:var(--oro2);border:1px solid var(--oro)}
+  .firma{font-family:var(--serif);font-style:italic;color:var(--oro);font-size:1.2rem}
+  .pie{font-size:.85rem;color:#CFC6B8;margin-top:36px}
+  .pie a{color:var(--oro)}
+</style>
+</head>
+<body>
+<main>
+  <div class="marca">CASA <b>DADAFSI</b></div>
+
+  <h1>Bienvenido a la familia.<br><i>Ya es tuyo.</i></h1>
+  <p>Acabas de tomar una decisión que la mayoría nunca toma: dejar de improvisar.</p>
+  <p>Mientras otros siguen viendo Reels, tú ya tienes en tus manos lo que uso yo para hablar con una chica desde el hola hasta la cita.</p>
+
+  <section class="caja caja--oro">
+    <div class="n">Paso 1 · Tu libro</div>
+    <h2>Cómo hablar con una chica <i>sin quedarte en blanco</i></h2>
+    <a class="boton js-descarga" data-id="libro" href="libro.pdf" download>DESCARGAR MI LIBRO</a>
+  </section>
+
+  <section class="caja">
+    <div class="n">Paso 2 · Tus regalos</div>
+    <h2>Y de paso, <i>te llevas esto.</i></h2>
+    <p>Mis 3 guías, para que tengas todo el arsenal:</p>
+    <a class="boton boton--borde js-descarga" data-id="manual-pimp" href="/guias/manual-del-pimp.pdf" download>MANUAL DEL PIMP</a>
+    <a class="boton boton--borde js-descarga" data-id="como-hablar" href="/guias/como-hablar-con-una-mujer.pdf" download>CÓMO HABLAR CON UNA MUJER</a>
+    <a class="boton boton--borde js-descarga" data-id="como-leer" href="/guias/como-leer-la-conversacion.pdf" download>CÓMO LEER LA CONVERSACIÓN</a>
+  </section>
+
+  <section class="caja">
+    <div class="n">Paso 3 · Tu caso</div>
+    <h2>¿Ya tienes a una chica <i>en mente?</i></h2>
+    <p>Si lees el libro y todavía no sabes qué hacer con ella, cuéntale tu caso a Alfred. Si encaja, te aparta una sesión privada conmigo, de regalo.</p>
+    <a class="boton boton--borde" id="caso" href="https://dadafsi.netlify.app/?src=libro">CUÉNTAME TU CASO</a>
+  </section>
+
+  <p>Guarda esta página. Si cambias de celular, aquí vuelves a descargar todo.</p>
+  <p class="firma">David Daniel · @dadafsi</p>
+
+  <p class="pie">¿Problemas con la descarga? Escríbeme a <a href="mailto:davdfs98@gmail.com">davdfs98@gmail.com</a> o por Instagram <a href="https://instagram.com/dadafsi">@dadafsi</a>.</p>
+</main>
+<script>
+  (function(){
+    var p = new URLSearchParams(location.search).get('pago');
+    if (p) {
+      var k = 'compra_' + p, ya = false;
+      try { ya = localStorage.getItem(k); } catch(e){}
+      if (!ya) {
+        try { fbq('track','Purchase',{value:13,currency:'USD',content_name:'libro_sin_quedarte_en_blanco'},{eventID:p}); } catch(e){}
+        try { localStorage.setItem(k,'1'); } catch(e){}
+      }
+    }
+    document.querySelectorAll('.js-descarga').forEach(function(a){
+      a.addEventListener('click',function(){ try{ fbq('trackCustom','DescargaLibro',{archivo:a.dataset.id}); }catch(e){} });
+    });
+  })();
+</script>
+</body>
+</html>
