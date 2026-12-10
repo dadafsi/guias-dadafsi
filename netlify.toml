@@ -20,6 +20,19 @@
   status = 404
   force = true
 
+# /libro sirve la página de venta del libro
+[[redirects]]
+  from = "/libro"
+  to = "/libro.html"
+  status = 200
+
+# La zona de descarga del libro no se indexa en buscadores
+[[headers]]
+  for = "/acceso-6etkamvrodki/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
 [[headers]]
   for = "/*"
   [headers.values]
