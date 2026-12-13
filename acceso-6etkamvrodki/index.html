@@ -77,6 +77,14 @@
         try { localStorage.setItem(k,'1'); } catch(e){}
       }
     }
+    // Marca el carrito como pagado, para que no le llegue el recordatorio
+    try {
+      var correo = localStorage.getItem('carrito_correo');
+      if (p && correo && window.CLASE && window.CLASE.SCRIPT_URL) {
+        fetch(window.CLASE.SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ tipo: 'pagado', correo: correo, clave: 'libro' }) });
+      }
+    } catch (e) {}
     document.querySelectorAll('.js-descarga').forEach(function(a){
       a.addEventListener('click',function(){ try{ fbq('trackCustom','DescargaLibro',{archivo:a.dataset.id}); }catch(e){} });
     });

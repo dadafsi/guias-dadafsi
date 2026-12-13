@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa DADAFSI · Pago</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="/assets/config.js"></script>
+<script src="/assets/productos.js"></script>
+<style>
+  :root{--negro:#0c0b0a;--negro2:#16130f;--linea:rgba(212,175,106,.28);--oro:#D4AF6A;--oro2:#F0D9A8;--rojo:#E0464E;
+    --serif:'Bodoni Moda','Didot','Georgia',serif;--sans:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--negro);color:#fff;font-family:var(--sans);font-size:18px;line-height:1.55}
+  main{max-width:30rem;margin:0 auto;padding:36px 22px 60px}
+  .marca{font-size:.75rem;letter-spacing:.32em;color:var(--oro);text-transform:uppercase;margin-bottom:30px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,7vw,2.4rem);line-height:1.12;margin:0 0 8px}
+  h1 i{color:var(--oro)}
+  .precio{font-family:var(--serif);font-size:2.4rem;color:var(--oro2);margin:6px 0 2px}
+  .precio small{font-family:var(--sans);font-size:.9rem;color:#CFC6B8}
+  ul{list-style:none;padding:0;margin:18px 0 24px}
+  li{position:relative;padding:8px 0 8px 30px;border-bottom:1px solid var(--linea)}
+  li:before{content:"✦";position:absolute;left:4px;top:8px;color:var(--oro)}
+  label{display:block;font-weight:600;margin-bottom:8px}
+  input{width:100%;font:inherit;font-size:1.05rem;padding:15px 18px;border-radius:999px;border:1px solid var(--oro);background:var(--negro2);color:#fff;outline:none}
+  input:focus{box-shadow:0 0 0 3px rgba(212,175,106,.3)}
+  .boton{display:block;width:100%;text-align:center;background:var(--oro);color:#16110a;font-weight:600;font-size:1.05rem;letter-spacing:.06em;padding:17px 18px;border-radius:999px;margin-top:14px;border:0;cursor:pointer;font-family:inherit}
+  .boton:disabled{opacity:.6}
+  .nota{font-size:.88rem;color:#CFC6B8;text-align:center;margin-top:12px}
+  .aviso{min-height:22px;font-size:.92rem;color:var(--rojo);margin-top:10px;text-align:center}
+  .cerrado{background:var(--negro2);border:1px solid var(--linea);border-radius:22px;padding:22px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="marca">CASA <b>DADAFSI</b></div>
+
+  <section id="vista" hidden>
+    <h1 id="titulo"></h1>
+    <div class="precio" id="precio"></div>
+    <ul id="incluye"></ul>
+    <form id="form" novalidate>
+      <label for="correo">¿A qué correo te enviamos tu acceso?</label>
+      <input id="correo" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com" required>
+      <button class="boton" id="boton" type="submit">CONTINUAR AL PAGO</button>
+      <div class="aviso" id="aviso"></div>
+      <p class="nota">🔒 El pago es seguro con Stripe. Te muestra el precio en la moneda de tu país.</p>
+    </form>
+  </section>
+
+  <section id="cerrado" class="cerrado" hidden>
+    <h1>Esta oferta <i>ya cerró.</i></h1>
+    <p>Escríbele a David por Instagram (<a href="https://instagram.com/dadafsi" style="color:var(--oro)">@dadafsi</a>) y pregúntale por la próxima.</p>
+  </section>
+</main>
+<script>
+(function () {
+  var partes = location.pathname.replace(/\/+$/, '').split('/');
+  var clave = new URLSearchParams(location.search).get('p') || partes[partes.length - 1];
+  var P = (window.PRODUCTOS || {})[clave];
+  if (!P || !P.activo) { document.getElementById('cerrado').hidden = false; return; }
+
+  document.title = P.nombre + ' · Casa DADAFSI';
+  document.getElementById('titulo').textContent = P.nombre;
+  var pr = document.getElementById('precio');
+  pr.append(P.precio + ' USD ');
+  var sm = document.createElement('small'); sm.textContent = P.recurrente ? 'al mes' : 'pago único'; pr.append(sm);
+  var ul = document.getElementById('incluye');
+  P.incluye.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.append(li); });
+  document.getElementById('vista').hidden = false;
+
+  var form = document.getElementById('form'), inp = document.getElementById('correo'), boton = document.getElementById('boton'), aviso = document.getElementById('aviso');
+  try { var g = localStorage.getItem('carrito_correo'); if (g) inp.value = g; } catch (e) {}
+  try { fbq('track', 'ViewContent', { content_name: clave, value: P.precio, currency: 'USD' }); } catch (e) {}
+
+  function origen() {
+    var q = new URLSearchParams(location.search);
+    return q.get('src') || q.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : 'directo');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var correo = inp.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) { aviso.textContent = 'Revisa tu correo, parece que le falta algo.'; return; }
+    aviso.textContent = '';
+    boton.disabled = true; boton.textContent = 'Un momento…';
+    try { localStorage.setItem('carrito_correo', correo); localStorage.setItem('carrito_clave', clave); } catch (e) {}
+    try { fbq('track', 'InitiateCheckout', { content_name: clave, value: P.precio, currency: 'USD' }); } catch (e) {}
+    var ir = function () { location.href = P.stripe + '?prefilled_email=' + encodeURIComponent(correo); };
+    var C = window.CLASE || {};
+    var listo = false, fin = function () { if (!listo) { listo = true; ir(); } };
+    setTimeout(fin, 4000); // si la hoja tarda, igual lo dejamos pagar
+    fetch(C.SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ tipo: 'carrito', correo: correo, clave: clave, producto: P.nombre, precio: P.precio, origen: origen() })
+    }).then(fin, fin);
+  });
+})();
+</script>
+</body>
+</html>

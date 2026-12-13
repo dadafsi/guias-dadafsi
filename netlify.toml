@@ -20,6 +20,12 @@
   status = 404
   force = true
 
+# /pagar/CLAVE: pide el correo y manda a Stripe (productos en assets/productos.js)
+[[redirects]]
+  from = "/pagar/*"
+  to = "/pagar.html"
+  status = 200
+
 # /libro sirve la página de venta del libro
 [[redirects]]
   from = "/libro"
