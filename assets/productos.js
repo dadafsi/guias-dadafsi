@@ -4,6 +4,14 @@
 // Esa página pide el correo, lo anota en la pestaña "Carritos" y manda a Stripe.
 // activo: false → la página dice que la oferta terminó (no manda a Stripe).
 window.PRODUCTOS = {
+  'ruta': {
+    nombre: 'Tu Ruta Personal',
+    corto: 'Tu Ruta Personal',
+    precio: 97, recurrente: false,
+    stripe: 'https://buy.stripe.com/eVq28s0k113ectr7EM5gc06',
+    incluye: ['Llamada 1 a 1 con David: el punto exacto donde te quedas en blanco y cómo resolverlo', 'Tus próximos mensajes con ella, palabra por palabra, o tu plan para dejar de pensar en ella', 'CALIBRE, la IA prohibida, gratis y de por vida + el libro de regalo'],
+    activo: true
+  },
   'libro': {
     nombre: 'Libro: Cómo hablar con una chica sin quedarte en blanco',
     corto: 'Tu libro',
