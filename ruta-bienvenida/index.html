@@ -29,6 +29,15 @@
   .firma{font-family:var(--serif);font-style:italic;color:var(--oro);font-size:1.2rem}
   .pie{font-size:.85rem;color:#CFC6B8;margin-top:36px}
   .pie a{color:var(--oro)}
+  .ag-dias{margin-top:14px}
+  .ag-dia{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);margin:16px 0 8px}
+  .ag-horas{display:flex;flex-wrap:wrap;gap:8px}
+  .ag-h{background:transparent;color:#fff;border:1px solid var(--linea);border-radius:999px;padding:10px 14px;font:inherit;font-size:.95rem;cursor:pointer}
+  .ag-h.sel{background:var(--oro);color:#16110a;border-color:var(--oro)}
+  .ag-in{display:block;width:100%;margin:10px 0 0;padding:15px 18px;border-radius:999px;border:1px solid var(--linea);background:#0c0b0a;color:#fff;font:inherit;font-size:1rem}
+  .ag-nota{font-size:.9rem;color:#CFC6B8;margin-top:12px}
+  .ag-nota a{color:var(--oro)}
+  .ag-elegido{margin-top:16px}
 </style>
 </head>
 <body>
@@ -52,11 +61,24 @@
     <a class="boton" id="calibre" href="https://calibreseductor.netlify.app/acceso.html">RECIBIR MI CÓDIGO DE CALIBRE</a>
   </section>
 
-  <section class="caja caja--oro">
-    <div class="n">Paso 3 · Agenda tu llamada</div>
+  <section class="caja caja--oro" id="agenda">
+    <div class="n">Paso 3 · Agenda tu sesión privada</div>
     <h2>Escoge el día <i>con David.</i></h2>
-    <p>Escríbeme la palabra <b>RUTA</b> y tu nombre por Instagram. Te respondo yo mismo y cuadramos el día y la hora de tu llamada 1 a 1.</p>
-    <a class="boton" id="agendar" href="https://ig.me/m/dadafsi">AGENDAR MI LLAMADA</a>
+    <p>Los horarios ya están en <b>tu hora</b> (<span id="ag-zona"></span>). Toca el que te quede mejor.</p>
+    <div id="ag-dias" class="ag-dias"><p class="ag-nota">Cargando horarios…</p></div>
+    <div id="ag-form" hidden>
+      <p class="ag-elegido">Elegiste: <b id="ag-texto"></b></p>
+      <input id="ag-nombre" class="ag-in" type="text" placeholder="Tu nombre" autocomplete="name">
+      <input id="ag-tel" class="ag-in" type="tel" placeholder="Tu WhatsApp con código de país (ej. +51 999 999 999)" autocomplete="tel">
+      <a class="boton" id="ag-ok" href="#">CONFIRMAR MI SESIÓN</a>
+      <p class="ag-nota" id="ag-error"></p>
+    </div>
+    <div id="ag-listo" hidden>
+      <p class="ag-elegido">✅ <b>Listo. Tu sesión privada quedó agendada para el <span id="ag-final"></span> (tu hora).</b></p>
+      <p>Ese día te escribo por WhatsApp con el link de la llamada. Llega con el libro leído y tu chat con ella a la mano.</p>
+      <a class="boton boton--borde" id="ag-gcal" href="#" target="_blank" rel="noopener">AGREGAR A MI CALENDARIO</a>
+    </div>
+    <p class="ag-nota" id="ag-respaldo" hidden>¿No te cuadra ningún horario? <a href="https://ig.me/m/dadafsi">Escríbeme RUTA por Instagram</a> y lo cuadramos.</p>
   </section>
 
   <p>Guarda esta página. Aquí vuelves a descargar tu libro y a ver tu código cuando quieras.</p>
@@ -86,6 +108,55 @@
     document.querySelectorAll('.js-descarga').forEach(function(a){
       a.addEventListener('click',function(){ try{ fbq('trackCustom','DescargaLibro',{archivo:a.dataset.id}); }catch(e){} });
     });
+  })();
+
+  (function(){
+    var API = 'https://dadafsi.netlify.app/api/agenda-ruta';
+    var pago = new URLSearchParams(location.search).get('pago') || '';
+    var zona = 'America/Bogota';
+    try { zona = Intl.DateTimeFormat().resolvedOptions().timeZone || zona; } catch(e){}
+    var $ = function(id){ return document.getElementById(id); };
+    $('ag-zona').textContent = zona.replace(/_/g,' ');
+    var elegido = null;
+    function respaldo(msg){ $('ag-dias').innerHTML = '<p class="ag-nota">' + msg + '</p>'; $('ag-respaldo').hidden = false; }
+    fetch(API + '?zona=' + encodeURIComponent(zona)).then(function(r){ return r.json(); }).then(function(d){
+      if (!d.espacios || !d.espacios.length) return respaldo('Esta semana se llenó la agenda.');
+      var cont = $('ag-dias'); cont.innerHTML = '';
+      var porDia = {};
+      d.espacios.forEach(function(e){ var i = e.texto.lastIndexOf(','); var dia = e.texto.slice(0,i), hora = e.texto.slice(i+1).trim(); (porDia[dia] = porDia[dia] || []).push({id:e.id, hora:hora, texto:e.texto}); });
+      Object.keys(porDia).forEach(function(dia){
+        var t = document.createElement('div'); t.className = 'ag-dia'; t.textContent = dia; cont.appendChild(t);
+        var fila = document.createElement('div'); fila.className = 'ag-horas';
+        porDia[dia].forEach(function(e){
+          var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'ag-h'; bt.textContent = e.hora;
+          bt.onclick = function(){ document.querySelectorAll('.ag-h').forEach(function(x){ x.classList.remove('sel'); }); bt.classList.add('sel'); elegido = e; $('ag-texto').textContent = e.texto; $('ag-form').hidden = false; $('ag-form').scrollIntoView({behavior:'smooth', block:'center'}); };
+          fila.appendChild(bt);
+        });
+        cont.appendChild(fila);
+      });
+      $('ag-respaldo').hidden = false;
+    }).catch(function(){ respaldo('No pude cargar los horarios.'); });
+    $('ag-ok').onclick = function(ev){
+      ev.preventDefault();
+      var nombre = $('ag-nombre').value.trim(), tel = $('ag-tel').value.trim();
+      if (!elegido) { $('ag-error').textContent = 'Primero escoge un horario.'; return; }
+      if (!nombre || tel.replace(/[^0-9]/g,'').length < 7) { $('ag-error').textContent = 'Escribe tu nombre y tu WhatsApp con código de país.'; return; }
+      $('ag-ok').textContent = 'AGENDANDO…'; $('ag-error').textContent = '';
+      var correo = ''; try { correo = localStorage.getItem('carrito_correo') || ''; } catch(e){}
+      fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ horario_id: elegido.id, nombre: nombre, telefono: tel, correo: correo, zona: zona, pago: pago }) })
+        .then(function(r){ return r.json().then(function(d){ return {s:r.status, d:d}; }); })
+        .then(function(x){
+          if (x.d && x.d.ok) {
+            $('ag-form').hidden = true; $('ag-dias').hidden = true; $('ag-respaldo').hidden = true; $('ag-listo').hidden = false;
+            $('ag-final').textContent = x.d.texto;
+            var ini = new Date(elegido.id), fin = new Date(ini.getTime() + 3600000);
+            var f = function(d){ return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''); };
+            $('ag-gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Tu Ruta Personal con David (DADAFSI)') + '&dates=' + f(ini) + '/' + f(fin) + '&details=' + encodeURIComponent('Sesión privada 1 a 1. David te escribe por WhatsApp con el link.');
+            try { fbq('trackCustom','AgendoRuta'); } catch(e){}
+          } else if (x.s === 409) { $('ag-ok').textContent = 'CONFIRMAR MI SESIÓN'; $('ag-error').textContent = 'Ese horario se acaba de ocupar. Escoge otro, por favor.'; }
+          else { $('ag-ok').textContent = 'CONFIRMAR MI SESIÓN'; $('ag-error').innerHTML = 'No se pudo agendar. <a href="https://ig.me/m/dadafsi">Escríbeme RUTA por Instagram</a> y lo cuadramos.'; }
+        }).catch(function(){ $('ag-ok').textContent = 'CONFIRMAR MI SESIÓN'; $('ag-error').innerHTML = 'No se pudo agendar. <a href="https://ig.me/m/dadafsi">Escríbeme RUTA por Instagram</a>.'; });
+    };
   })();
 </script>
 </body>
