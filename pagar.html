@@ -68,7 +68,7 @@
   document.getElementById('titulo').textContent = P.nombre;
   var pr = document.getElementById('precio');
   pr.append(P.precio + ' USD ');
-  var sm = document.createElement('small'); sm.textContent = P.recurrente ? 'al mes' : 'pago único'; pr.append(sm);
+  var sm = document.createElement('small'); sm.textContent = P.cobro || (P.recurrente ? 'al mes' : 'pago único'); pr.append(sm);
   var ul = document.getElementById('incluye');
   P.incluye.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.append(li); });
   document.getElementById('vista').hidden = false;
