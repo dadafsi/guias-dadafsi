@@ -4,6 +4,30 @@
 // Esa página pide el correo, lo anota en la pestaña "Carritos" y manda a Stripe.
 // activo: false → la página dice que la oferta terminó (no manda a Stripe).
 window.PRODUCTOS = {
+  '12-tacticas': {
+    nombre: '12 Tácticas con David',
+    corto: 'Tus 12 Tácticas',
+    precio: 300, recurrente: false,
+    stripe: 'https://buy.stripe.com/9B6eVe0k1h2c3WVf7e5gc09',
+    incluye: ['4 semanas por WhatsApp: David te enseña los fundamentos para escribirle tú mismo', 'Le preguntas lo que quieras de tu caso y te responde él, con 6 años de experiencia', 'CALIBRE de por vida + el libro de regalo'],
+    activo: true
+  },
+  'mentoria': {
+    nombre: 'Mentoría 1 a 1 con David',
+    corto: 'Tu mentoría',
+    precio: 600, recurrente: false,
+    stripe: 'https://buy.stripe.com/fZufZi0k19zKdxve3a5gc0a',
+    incluye: ['3 meses uno a uno por videollamada con David', 'Las 12 Tácticas por WhatsApp', 'CALIBRE de por vida + el libro de regalo'],
+    activo: true
+  },
+  'mentoria-cuotas': {
+    nombre: 'Mentoría 1 a 1 con David',
+    corto: 'Tu mentoría',
+    precio: 200, recurrente: true, cobro: 'al mes, 3 cuotas',
+    stripe: 'https://buy.stripe.com/3cIdRac2J6nygJH8IQ5gc0b',
+    incluye: ['3 meses uno a uno por videollamada con David', 'Las 12 Tácticas por WhatsApp', 'CALIBRE de por vida + el libro de regalo'],
+    activo: true
+  },
   'ruta': {
     nombre: 'Tu Ruta Personal',
     corto: 'Tu Ruta Personal',
