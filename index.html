@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css">
 <script src="/assets/config.js"></script>
+<script src="/assets/paises.js"></script>
 </head>
 <body class="casa">
 <div class="marco">
@@ -22,6 +23,15 @@
     <div class="logo">CASA<b>DADAFSI</b></div>
     <div class="sublogo">TUS 3 GUÍAS</div>
     <h1 class="titulo">Las palabras exactas para hablarle a la chica que te gusta sin quedarte en blanco</h1>
+
+    <!-- Testimonios reales de la pestaña "Testimonios" (dadafsi-leads), palabra por palabra y solo con permiso de publicar -->
+    <section class="testis" aria-label="Lo que dicen los que ya tienen las guías">
+      <figure class="testi">
+        <div class="testi__e" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+        <blockquote>Wooooo me parecio súper, tantas frases, contexto, y conversaciones de otro nivel.! Muy buenas tus guías hermano, gracias Dios te bendiga 🙏</blockquote>
+        <figcaption>Anónimo, 36 años · España 🇪🇸</figcaption>
+      </figure>
+    </section>
 
     <form id="form" novalidate>
       <div class="campo">
@@ -90,6 +100,19 @@
         <span>Acepto que DADAFSI guarde mis datos para enviarme estas guías y mensajes por correo y WhatsApp. Puedo pedir que los borren cuando quiera. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a></span>
       </label>
 
+      <section class="testis testis--dos" aria-label="Más opiniones de las guías">
+      <figure class="testi">
+        <div class="testi__e" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+        <blockquote>Ayuda demasiado las guías , ayuda a perder los nervios al hablar</blockquote>
+        <figcaption>Anónimo, 18 años · México 🇲🇽</figcaption>
+      </figure>
+      <figure class="testi">
+        <div class="testi__e" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+        <blockquote>Información que vale oro</blockquote>
+        <figcaption>Stick, 47 años · Colombia 🇨🇴</figcaption>
+      </figure>
+      </section>
+
       <button class="boton" id="enviar" type="submit">DESCARGAR MIS 3 GUÍAS</button>
       <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
       <p class="cierre">Gratis · Acceso inmediato</p>
@@ -107,17 +130,13 @@
 
   var f = { tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || '') };
 
-  /* Países (ISO, nombre, indicativo) */
-  var PAISES = [
-    ['CO','Colombia','57'],['MX','México','52'],['US','Estados Unidos','1'],
-    ['AR','Argentina','54'],['CL','Chile','56'],['PE','Perú','51'],
-    ['EC','Ecuador','593'],['VE','Venezuela','58'],['ES','España','34'],
-    ['GT','Guatemala','502'],['HN','Honduras','504'],['SV','El Salvador','503'],
-    ['NI','Nicaragua','505'],['CR','Costa Rica','506'],['PA','Panamá','507'],
-    ['DO','República Dominicana','1'],['PR','Puerto Rico','1'],['CU','Cuba','53'],
-    ['BO','Bolivia','591'],['PY','Paraguay','595'],['UY','Uruguay','598'],
-    ['CA','Canadá','1'],['OT','Otro país','']
-  ];
+  /* Países: assets/paises.js. "Otro país" queda de último */
+  var PAISES = window.PAISES.concat([['OT','Otro país','']]);
+  /* Bandera a partir del código ISO (CO → 🇨🇴) */
+  function bandera(iso) {
+    if (iso === 'OT') return '🌎';
+    return iso.replace(/./g, function (l) { return String.fromCodePoint(127397 + l.charCodeAt(0)); });
+  }
   var TZ_PAIS = {
     'America/Bogota':'CO','America/Mexico_City':'MX','America/Monterrey':'MX','America/Tijuana':'MX',
     'America/Cancun':'MX','America/Merida':'MX','America/Chihuahua':'MX','America/Hermosillo':'MX',
@@ -136,7 +155,7 @@
   opt0.value = ''; opt0.textContent = 'Elige tu país'; sel.appendChild(opt0);
   PAISES.forEach(function (p) {
     var o = document.createElement('option');
-    o.value = p[0]; o.textContent = p[1]; o.dataset.cod = p[2];
+    o.value = p[0]; o.textContent = bandera(p[0]) + ' ' + p[1]; o.dataset.nombre = p[1]; o.dataset.cod = p[2];
     sel.appendChild(o);
   });
   function ponerCodigo() {
@@ -233,7 +252,7 @@
       marcarError(nombre, nombre.value.trim().length < 2 ? 'Escribe tu nombre.' : ''),
       marcarError(correo, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo.value.trim()) ? '' : 'Revisa el correo: parece incompleto.'),
       marcarError(sel, sel.value ? '' : 'Elige el país donde vives.'),
-      marcarError(wa, wa.value.replace(/\D/g, '').length >= 7 && cod.value.replace(/\D/g, '') ? '' : 'Escribe tu número de WhatsApp con el código de país.'),
+      marcarError(wa, wa.value.replace(/\D/g, '').length >= 6 && cod.value.replace(/\D/g, '') ? '' : 'Escribe tu número de WhatsApp con el código de país.'),
       errorGrupo('campoOcupacion', !valor('ocupacion') ? 'Elige a qué te dedicas.' : (valor('ocupacion') === 'Otro' && inOtro.value.trim().length < 2 ? 'Escribe a qué te dedicas.' : '')),
       errorGrupo('campoIngreso', valor('ingreso') ? '' : 'Elige cuánto ganas al mes.'),
       errorGrupo('campoDolor', valor('dolor') ? '' : 'Elige qué te pasa hoy con ella.'),
@@ -252,7 +271,7 @@
       return;
     }
 
-    var paisTxt = sel.options[sel.selectedIndex].textContent;
+    var paisTxt = sel.options[sel.selectedIndex].dataset.nombre;
     var datos = {
       nombre: nombre.value.trim(),
       correo: correo.value.trim().toLowerCase(),
