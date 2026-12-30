@@ -325,3 +325,11 @@ body.casa {
 .casa .campo label.op { display: flex; text-transform: none; letter-spacing: normal; font-size: 1.05rem; color: #fff; margin: 0; position: relative; }
 .casa .campo .op input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; }
 .acepto .error { grid-column: 1 / -1; }
+
+/* Testimonios en la página de las guías */
+.testis { display: grid; gap: 0.75rem; margin: 1.25rem 0; }
+.testi { margin: 0; border: 1px solid #3a332b; background: #14110d; border-radius: 18px; padding: 1.1rem 1.2rem; }
+.testi__e { color: #e2c993; font-size: 1.2rem; letter-spacing: 0.15em; line-height: 1; }
+.testi blockquote { margin: 0.7rem 0; color: #fff; font-size: 1.1rem; line-height: 1.45; }
+.testi figcaption { color: #cfc6b8; font-size: 0.95rem; }
+@media (min-width: 700px) { .testis--dos { grid-template-columns: 1fr 1fr; } }
