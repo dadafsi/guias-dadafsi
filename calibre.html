@@ -70,12 +70,21 @@
   .frase{background:var(--negro2);border:1px solid var(--linea);border-radius:18px;padding:14px 18px;margin:0 0 10px;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--oro2)}
   figure{background:var(--negro2);border:1px solid var(--linea);border-radius:18px;padding:18px;margin:0 0 12px}
   figure blockquote{margin:6px 0 10px} figure figcaption{font-size:.9rem;color:#CFC6B8} .est{color:var(--oro);letter-spacing:.12em}
+  .guias{background:var(--negro2);border:1px solid var(--oro);border-radius:22px;padding:18px 20px;margin:0 0 34px} .guias p{margin:0 0 8px} .guias a{color:var(--oro)}
+  .guias[hidden]{display:none}
   .otra{display:block;text-align:center;color:var(--oro);padding:12px}
 </style>
 </head>
 <body>
 <main>
   <div class="marca">CASA <b>DADAFSI</b></div>
+
+  <!-- Solo sale al que viene de pedir las guías: /calibre?g=1 -->
+  <section class="guias" id="guias" hidden>
+    <p><b>Listo<span id="nom"></span>. Tus 3 guías van en camino a tu correo.</b></p>
+    <p>Si no las ves en unos minutos, busca en spam "Tus 3 guías".</p>
+    <a href="/gracias">Descargarlas aquí mismo</a>
+  </section>
 
   <h1>Ella te escribió hace 20 minutos. <i>Y tú sigues mirando el chat sin saber qué contestarle.</i></h1>
   <p class="sub">CALIBRE es una inteligencia artificial. Le pegas la conversación y te dice qué pasó, en qué fallaste y qué mensaje enviarle.</p>
@@ -183,6 +192,11 @@
 </main>
 <script>
   try { fbq('track','ViewContent',{content_name:'pagina_calibre',value:30,currency:'USD'}); } catch(e){}
+  if (new URLSearchParams(location.search).get('g') === '1') {
+    document.getElementById('guias').hidden = false;
+    var n = window.nombreGuardado ? window.nombreGuardado() : '';
+    if (n) document.getElementById('nom').textContent = ', ' + n;
+  }
   // El origen viaja hasta la hoja (pestaña Carritos) para saber cuántos salen de esta página
   document.querySelectorAll('a[href^="/pagar/"]').forEach(function(a){
     a.href += '?src=pagina-calibre';
