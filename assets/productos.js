@@ -15,16 +15,16 @@ window.PRODUCTOS = {
   'mentoria': {
     nombre: 'Mentoría 1 a 1 con David',
     corto: 'Tu mentoría',
-    precio: 600, recurrente: false,
-    stripe: 'https://buy.stripe.com/fZufZi0k19zKdxve3a5gc0a',
+    precio: 900, recurrente: false,
+    stripe: 'https://buy.stripe.com/aFa8wQc2JfY8ctrf7e5gc0c',
     incluye: ['3 meses uno a uno por videollamada con David', 'Las 12 Tácticas por WhatsApp', 'CALIBRE de por vida + el libro de regalo'],
     activo: true
   },
   'mentoria-cuotas': {
     nombre: 'Mentoría 1 a 1 con David',
     corto: 'Tu mentoría',
-    precio: 200, recurrente: true, cobro: 'al mes, 3 cuotas',
-    stripe: 'https://buy.stripe.com/3cIdRac2J6nygJH8IQ5gc0b',
+    precio: 300, recurrente: true, cobro: 'al mes, 3 cuotas',
+    stripe: 'https://buy.stripe.com/dRm14oaYF4fq7977EM5gc0e',
     incluye: ['3 meses uno a uno por videollamada con David', 'Las 12 Tácticas por WhatsApp', 'CALIBRE de por vida + el libro de regalo'],
     activo: true
   },
