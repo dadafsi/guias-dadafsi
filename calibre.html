@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CALIBRE: qué contestarle cuando no sabes qué decir | DADAFSI</title>
+<meta name="description" content="Le pegas el chat a CALIBRE y te dice qué pasó, qué error cometiste y qué mensaje enviarle. 30 USD, un solo pago.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="/assets/config.js"></script>
+<style>
+  :root{
+    --negro:#0c0b0a; --negro2:#16130f; --linea:rgba(212,175,106,.28);
+    --oro:#D4AF6A; --oro2:#F0D9A8; --blanco:#FFFFFF; --rojo:#E0464E;
+    --serif:'Bodoni Moda','Didot','Georgia',serif;
+    --sans:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--negro);color:var(--blanco);font-family:var(--sans);font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
+  main{max-width:38rem;margin:0 auto;padding:28px 22px 60px}
+  .marca{font-size:.75rem;letter-spacing:.32em;color:var(--oro);text-transform:uppercase;margin-bottom:34px}
+  .marca b{font-weight:600}
+  .etiqueta{display:inline-block;border:1px solid var(--oro);color:var(--oro);border-radius:999px;padding:6px 14px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,8vw,3rem);line-height:1.08;margin:0 0 18px}
+  h1 i{color:var(--oro)}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.15;margin:0 0 16px}
+  h2 i{color:var(--oro)}
+  p{margin:0 0 14px}
+  .sub{font-size:1.05rem;color:#E9E2D6}
+  .bloque{margin:46px 0}
+  .linea{height:1px;background:var(--linea);margin:44px 0}
+  .dolor p{font-size:1.05rem}
+  .dolor .fuerte{font-family:var(--serif);font-size:1.35rem;color:var(--oro2);font-style:italic}
+  ul.lista{list-style:none;padding:0;margin:0}
+  ul.lista li{position:relative;padding:14px 16px 14px 50px;margin:0 0 10px;background:var(--negro2);border:1px solid var(--linea);border-radius:16px}
+  ul.lista li:before{content:"✦";position:absolute;left:18px;top:13px;color:var(--oro);font-size:1.05rem}
+  ul.lista b{color:var(--oro2);font-weight:600}
+  .precio{background:linear-gradient(160deg,#1d1811,#0f0d0b);border:1px solid var(--oro);border-radius:22px;padding:28px 22px;text-align:center}
+  .precio .antes{color:#CFC6B8;font-size:1rem}
+  .precio .antes s{color:#CFC6B8}
+  .precio .ahora{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--oro2);margin:10px 0 6px}
+  .precio .tiempo{color:var(--blanco);font-weight:600;letter-spacing:.04em}
+  .precio .incluye{font-size:.95rem;color:#E9E2D6;margin-top:12px}
+  .boton{display:block;width:100%;text-align:center;text-decoration:none;background:var(--oro);color:#16110a;font-weight:600;font-size:1.08rem;letter-spacing:.06em;padding:18px 20px;border-radius:999px;margin:22px 0 10px;border:0}
+  .boton:active{transform:scale(.99)}
+  .seguro{text-align:center;font-size:.85rem;color:#CFC6B8}
+  .yo{display:flex;gap:16px;align-items:flex-start}
+  .yo .firma{font-family:var(--serif);font-style:italic;color:var(--oro);font-size:1.2rem}
+  .letra{font-size:.9rem;color:#CFC6B8}
+  .letra b{color:#fff}
+  details{background:var(--negro2);border:1px solid var(--linea);border-radius:16px;padding:14px 18px;margin:0 0 10px}
+  summary{cursor:pointer;font-weight:600;color:var(--oro2)}
+  details p{margin:10px 0 0;font-size:.95rem;color:#E9E2D6}
+  footer{border-top:1px solid var(--linea);margin-top:50px;padding-top:22px;font-size:.82rem;color:#CFC6B8}
+  footer a{color:var(--oro)}
+
+  .chat{background:#0b141a;border:1px solid var(--linea);border-radius:22px;padding:18px 14px;margin:20px 0 14px}
+  .chat .rot{font-size:.85rem;color:#CFC6B8;text-align:center;margin-bottom:12px}
+  .glb{max-width:82%;width:fit-content;padding:9px 14px;border-radius:18px;margin:0 0 8px;font-size:1rem;line-height:1.4}
+  .glb.el{background:#005c4b;margin-left:auto}
+  .glb.ella{background:#202c33}
+  .cal{background:linear-gradient(160deg,#1d1811,#0f0d0b);border:1px solid var(--oro);border-radius:22px;padding:20px 18px;margin:0 0 14px}
+  .cal .q{color:var(--oro);font-weight:600;letter-spacing:.14em;margin-bottom:12px}
+  .cal .msj{background:#005c4b;border-radius:18px;padding:12px 16px;margin:12px 0}
+  .paso{display:flex;gap:16px;margin:0 0 18px}
+  .paso b.n{flex:none;width:42px;height:42px;border-radius:999px;border:1px solid var(--oro);color:var(--oro);display:flex;align-items:center;justify-content:center}
+  .frase{background:var(--negro2);border:1px solid var(--linea);border-radius:18px;padding:14px 18px;margin:0 0 10px;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--oro2)}
+  figure{background:var(--negro2);border:1px solid var(--linea);border-radius:18px;padding:18px;margin:0 0 12px}
+  figure blockquote{margin:6px 0 10px} figure figcaption{font-size:.9rem;color:#CFC6B8} .est{color:var(--oro);letter-spacing:.12em}
+  .otra{display:block;text-align:center;color:var(--oro);padding:12px}
+</style>
+</head>
+<body>
+<main>
+  <div class="marca">CASA <b>DADAFSI</b></div>
+
+  <h1>Ella te escribió hace 20 minutos. <i>Y tú sigues mirando el chat sin saber qué contestarle.</i></h1>
+  <p class="sub">CALIBRE es una inteligencia artificial. Le pegas la conversación y te dice qué pasó, en qué fallaste y qué mensaje enviarle.</p>
+  <a class="boton js-pagar" href="/pagar/calibre-vida">QUIERO CALIBRE POR 30 USD</a>
+  <p class="seguro">Un solo pago · Es tuyo de por vida · Entras apenas pagas</p>
+
+  <div class="linea"></div>
+
+  <section class="bloque">
+    <h2>Mira cómo <i>funciona</i></h2>
+    <p>Este es un ejemplo.</p>
+    <p>Él le escribió el lunes. Ella le contestó corto. Él siguió escribiendo solo.</p>
+    <div class="chat">
+      <div class="glb el">hola como estas??</div>
+      <div class="glb ella">bien, llegando del trabajo toda mojada por la lluvia jaja</div>
+      <div class="glb el">ah ok, y que haces?</div>
+      <div class="glb el">estas ocupada?</div>
+      <div class="glb el">bueno, me avisas</div>
+    </div>
+    <p>Le pega el chat a CALIBRE, y CALIBRE le responde:</p>
+    <div class="cal">
+      <div class="q">CALIBRE</div>
+      <p><b>Tu error:</b> ella te contó que llegó mojada por la lluvia. Ahí tenías la conversación. Tú le cambiaste el tema con "y que haces?".</p>
+      <p>Después le escribiste dos veces más sin que ella contestara.</p>
+      <p><b>Qué hacer:</b> hoy no le escribas. En tres días le mandas esto:</p>
+      <div class="msj">acabo de ver a una señora corriendo con una bolsa en la cabeza por la lluvia y me acorde de ti jaja. sobreviviste ese dia o te resfriaste?</div>
+      <p><b>Por qué:</b> vuelves a lo que ella te contó, le sacas una sonrisa y le dejas fácil contestar.</p>
+    </div>
+  </section>
+
+  <section class="bloque dolor">
+    <h2>Esto es lo que me <i>escriben</i></h2>
+    <div class="frase">"No sé cómo hablar y no tengo qué decir"</div>
+    <div class="frase">"hablo con ella pero no me responde"</div>
+    <div class="frase">"Cuando es por mensaje no fluye"</div>
+    <p style="margin-top:22px">Si te pasa lo mismo, ya conoces la escena.</p>
+    <p>Escribes un mensaje. Lo borras. Lo vuelves a escribir. Le preguntas a un amigo que sabe lo mismo que tú.</p>
+    <p>Al final le mandas un "jajaja" y ella te deja en visto.</p>
+    <p class="fuerte">Y esa misma noche, otro sí supo qué contestarle.</p>
+  </section>
+
+  <section class="bloque">
+    <h2>Lo que haces <i>con CALIBRE</i></h2>
+    <ul class="lista">
+      <li><b>Le preguntas qué contestar.</b> Le cuentas qué te dijo ella y te da el mensaje para enviar.</li>
+      <li><b>Le pegas el chat o la captura.</b> Te muestra en qué mensaje se enfrió la conversación y por qué.</li>
+      <li><b>Le pides un plan.</b> Le explicas tu caso completo y te dice qué hacer primero, qué hacer después y cuándo no escribirle.</li>
+      <li><b>Practicas antes de hablarle.</b> CALIBRE hace el papel de una mujer, tú le escribes y te va corrigiendo.</li>
+    </ul>
+  </section>
+
+  <section class="bloque">
+    <h2>Empiezas <i>hoy mismo</i></h2>
+    <div class="paso"><b class="n">1</b><p>Pagas 30 USD con tu tarjeta.</p></div>
+    <div class="paso"><b class="n">2</b><p>Te sale tu código personal en la pantalla. Le tomas una captura.</p></div>
+    <div class="paso"><b class="n">3</b><p>Entras desde tu celular, pegas el chat con ella y lees qué contestarle.</p></div>
+  </section>
+
+  <section class="precio" id="precio">
+    <div class="antes">CALIBRE de por vida</div>
+    <div class="ahora">30 USD</div>
+    <div class="tiempo">Un solo pago. No se te cobra cada mes.</div>
+    <div class="incluye">Las 4 funciones · Tu código personal · En el celular y en el computador</div>
+    <a class="boton js-pagar" href="/pagar/calibre-vida">QUIERO SABER QUÉ CONTESTARLE</a>
+    <p class="seguro">Pago seguro con Stripe</p>
+  </section>
+
+  <section class="bloque">
+    <h2>¿Quién está <i>detrás?</i></h2>
+    <p>Soy David Daniel, de @dadafsi. Llevo 6 años en esto.</p>
+    <p>Yo también me quedaba en blanco. Copiaba frases de un PDF y me dejaban en visto.</p>
+    <p>CALIBRE está entrenada con las técnicas más avanzadas y potentes de psicología y seducción, para que tengas a quién preguntarle a las 11 de la noche, cuando ella te escribe y yo no estoy.</p>
+    <p style="font-family:var(--serif);font-style:italic;color:var(--oro);font-size:1.2rem">David Daniel</p>
+  </section>
+
+  <section class="bloque">
+    <h2>Lo que dicen de <i>mis guías</i></h2>
+    <figure><div class="est" role="img" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>Wooooo me parecio súper, tantas frases, contexto, y conversaciones de otro nivel.!</blockquote><figcaption>Anónimo, 36 años · España 🇪🇸</figcaption></figure>
+    <figure><div class="est" role="img" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>Información que vale oro</blockquote><figcaption>Stick, 47 años · Colombia 🇨🇴</figcaption></figure>
+  </section>
+
+  <section class="bloque">
+    <h2>Preguntas</h2>
+    <details><summary>¿Y si ella no me contesta?</summary><p>Ella decide si te contesta. Eso no te lo puede prometer nadie. Lo que cambia es lo que tú le escribes, y que sepas cuándo insistir y cuándo dejarlo ahí.</p></details>
+    <details><summary>¿Voy a sonar como un robot?</summary><p>No tienes que copiar el mensaje igual. CALIBRE te explica por qué funciona, y tú lo dices con tus palabras.</p></details>
+    <details><summary>¿Sirve con mi novia o con mi ex?</summary><p>Sí. Le cuentas tu caso y te ayuda a ver qué está pasando. Si ella te pidió que no le escribas más, eso se respeta.</p></details>
+    <details><summary>¿Puedo pagar cada mes?</summary><p>Sí. Son 10 USD al mes y cancelas cuando quieras. En 3 meses ya pagaste lo mismo que cuesta tenerlo de por vida. <a href="/pagar/calibre-mensual" style="color:var(--oro)">Pagar cada mes</a></p></details>
+    <details><summary>¿Alguien lee lo que escribo?</summary><p>Tus conversaciones quedan guardadas y mi equipo y yo podemos revisarlas para corregir y mejorar CALIBRE. No las publicamos. Si quieres, borra los nombres antes de pegar un chat.</p></details>
+    <details><summary>¿Hay devolución?</summary><p>No. Recibes tu acceso apenas pagas, por eso no tiene reembolso. Si tu código no te abre, escríbeme y lo arreglo.</p></details>
+  </section>
+
+  <section class="bloque" style="text-align:center">
+    <h2>Ella te va a volver <i>a escribir.</i></h2>
+    <p>Esta vez abres CALIBRE, pegas su mensaje y sabes qué contestarle.</p>
+    <a class="boton js-pagar" href="/pagar/calibre-vida">QUIERO CALIBRE POR 30 USD</a>
+    <p class="seguro">Un solo pago · De por vida</p>
+    <a class="otra js-alfred" href="https://dadafsi.netlify.app/?src=calibre-pagina">¿Prefieres que David vea tu caso contigo? Cuéntaselo aquí</a>
+  </section>
+
+  <footer>
+    <p><b>DADAFSI GROUP LLC</b> · Producto digital de acceso inmediato. Para mayores de 18 años.</p>
+    <p><b>Contacto:</b> <a href="mailto:davdfs98@gmail.com">davdfs98@gmail.com</a> · Instagram <a href="https://instagram.com/dadafsi">@dadafsi</a></p>
+    <p><a href="/privacidad">Privacidad</a> · <a href="https://dadafsi.netlify.app/empresa/reembolsos.html">Reembolsos</a> · <a href="https://dadafsi.netlify.app/empresa/terminos.html">Términos</a></p>
+  </footer>
+</main>
+<script>
+  try { fbq('track','ViewContent',{content_name:'pagina_calibre',value:30,currency:'USD'}); } catch(e){}
+  // El origen viaja hasta la hoja (pestaña Carritos) para saber cuántos salen de esta página
+  document.querySelectorAll('a[href^="/pagar/"]').forEach(function(a){
+    a.href += '?src=pagina-calibre';
+  });
+</script>
+</body>
+</html>

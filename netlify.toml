@@ -32,6 +32,12 @@
   to = "/libro.html"
   status = 200
 
+# /calibre sirve la página de venta de CALIBRE
+[[redirects]]
+  from = "/calibre"
+  to = "/calibre.html"
+  status = 200
+
 # La zona de descarga del libro no se indexa en buscadores
 [[headers]]
   for = "/acceso-6etkamvrodki/*"
